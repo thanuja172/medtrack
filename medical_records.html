@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Records - Healthcare System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">🏥 HealthCare System</div>
+            <ul class="nav-links">
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/appointments">Appointments</a></li>
+                <li><a href="/medical-records">Medical Records</a></li>
+                <li><a href="/profile">Profile</a></li>
+                <li><a href="/logout" class="btn-logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Medical Records Section -->
+    <section class="list-section">
+        <div class="container">
+            <h2>My Medical Records</h2>
+            <p class="subtitle">Welcome, {{name}}! Your complete medical history</p>
+
+            {% if request.args.get('msg') %}
+                <div class="alert alert-success">{{ request.args.get('msg') }}</div>
+            {% endif %}
+
+            <div class="action-buttons">
+                <a href="/add-medical-record" class="btn btn-primary">Add Medical Record</a>
+                <a href="/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+            </div>
+
+            {% if records %}
+                <div class="records-grid">
+                    {% for record in records %}
+                        <div class="record-card">
+                            <div class="record-header">
+                                <h3>{{ record[2] }}</h3>
+                                <span class="record-date">{{ record[4] }}</span>
+                            </div>
+                            <p class="record-description">{{ record[3] }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>📋 No medical records yet.</p>
+                    <a href="/add-medical-record" class="btn btn-primary">Add Your First Record</a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 HealthCare Management System. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

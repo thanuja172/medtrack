@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Healthcare System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">🏥 HealthCare System</div>
+            <ul class="nav-links">
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/appointments">Appointments</a></li>
+                <li><a href="/medical-records">Medical Records</a></li>
+                <li><a href="/profile">Profile</a></li>
+                <li><a href="/logout" class="btn-logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <div class="container">
+            <h2>My Profile</h2>
+            <p class="subtitle">Welcome, {{name}}! Your personal information</p>
+
+            <div class="profile-card">
+                <div class="profile-content">
+                    <div class="profile-item">
+                        <label>Full Name</label>
+                        <p>{{ user[1] }}</p>
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Email Address</label>
+                        <p>{{ user[2] }}</p>
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Phone Number</label>
+                        <p>{{ user[4] if user[4] else 'Not provided' }}</p>
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Age</label>
+                        <p>{{ user[5] if user[5] else 'Not provided' }}</p>
+                    </div>
+
+                    <div class="profile-item">
+                        <label>Member Since</label>
+                        <p>{{ user[6] if user[6] else 'Recently joined' }}</p>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 HealthCare Management System. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

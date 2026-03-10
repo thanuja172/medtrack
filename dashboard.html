@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Healthcare System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">🏥 HealthCare System</div>
+            <ul class="nav-links">
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/appointments">Appointments</a></li>
+                <li><a href="/medical-records">Medical Records</a></li>
+                <li><a href="/profile">Profile</a></li>
+                <li><a href="/logout" class="btn-logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <section class="dashboard-section">
+        <div class="container">
+            <h1>Welcome, {{name}}! 👋</h1>
+            <p class="subtitle">Your Personal Healthcare Dashboard</p>
+
+            {% if request.args.get('msg') %}
+                <div class="alert alert-success">{{ request.args.get('msg') }}</div>
+            {% endif %}
+
+            <!-- Quick Actions -->
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <div class="card-icon">📅</div>
+                    <h3>Book Appointment</h3>
+                    <p>Schedule a new appointment with a healthcare professional</p>
+                    <a href="/book-appointment" class="btn btn-primary">Book Now</a>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-icon">📋</div>
+                    <h3>My Appointments</h3>
+                    <p>View and manage your scheduled appointments</p>
+                    <a href="/appointments" class="btn btn-primary">View</a>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-icon">🏥</div>
+                    <h3>Medical Records</h3>
+                    <p>Access your medical records and health history</p>
+                    <a href="/medical-records" class="btn btn-primary">View Records</a>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-icon">👤</div>
+                    <h3>My Profile</h3>
+                    <p>View and update your personal information</p>
+                    <a href="/profile" class="btn btn-primary">View Profile</a>
+                </div>
+            </div>
+
+            <!-- Health Tips Section -->
+            <div class="health-tips">
+                <h2>Health Tips</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h4>💧 Stay Hydrated</h4>
+                        <p>Drink at least 8 glasses of water daily for optimal health.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4>🏃 Regular Exercise</h4>
+                        <p>Exercise for at least 30 minutes daily to maintain fitness.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4>😴 Quality Sleep</h4>
+                        <p>Get 7-9 hours of sleep each night for better health.</p>
+                    </div>
+                    <div class="tip-card">
+                        <h4>🥗 Healthy Diet</h4>
+                        <p>Eat balanced meals with plenty of fruits and vegetables.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 HealthCare Management System. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

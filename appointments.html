@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments - Healthcare System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">🏥 HealthCare System</div>
+            <ul class="nav-links">
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/appointments">Appointments</a></li>
+                <li><a href="/medical-records">Medical Records</a></li>
+                <li><a href="/profile">Profile</a></li>
+                <li><a href="/logout" class="btn-logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Appointments List -->
+    <section class="list-section">
+        <div class="container">
+            <h2>My Appointments</h2>
+            <p class="subtitle">Welcome, {{name}}! Here are your scheduled appointments</p>
+
+            {% if request.args.get('msg') %}
+                <div class="alert alert-success">{{ request.args.get('msg') }}</div>
+            {% endif %}
+
+            <div class="action-buttons">
+                <a href="/book-appointment" class="btn btn-primary">Book New Appointment</a>
+                <a href="/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+            </div>
+
+            {% if appointments %}
+                <div class="table-responsive">
+                    <table class="appointments-table">
+                        <thead>
+                            <tr>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for appointment in appointments %}
+                                <tr>
+                                    <td>{{ appointment[2] }}</td>
+                                    <td>{{ appointment[3] }}</td>
+                                    <td>{{ appointment[4] }}</td>
+                                    <td>{{ appointment[5] }}</td>
+                                    <td><span class="status-badge status-{{ appointment[6]|lower }}">{{ appointment[6] }}</span></td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <p>📅 No appointments scheduled yet.</p>
+                    <a href="/book-appointment" class="btn btn-primary">Book Your First Appointment</a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 HealthCare Management System. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
